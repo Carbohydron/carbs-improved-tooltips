@@ -21,9 +21,11 @@ drawn. `Spell` covers profession recipes, which list the item they make.
   and its captures go straight into `format`, so nothing is matched twice.
 - `getReplacementText` passes three captures to `format`, so a pattern may have at most three.
   Raise that if a future rule needs more. A `format` may return `nil` to leave the line alone.
-- Spell damage and healing patterns end in `%.(.*)$` to capture what follows the sentence.
-  `nightSuffix` turns " This effect is doubled at Night." into ", doubled at Night" after each
-  stat, and returns `nil` for any other ending so that line is left unchanged.
+- Spell damage and healing patterns end in `(.*)$` to capture what follows the amount (or
+  "effects"). `conditionSuffix` turns ". This effect is doubled at Night." into ", doubled at
+  Night" and " while in X areas." into " while in X areas" on each stat line, and returns `nil`
+  for any other ending so that line is left unchanged.
+- Movement speed keeps whatever follows the percentage (e.g. " in Snowy areas") as is.
 - Every pattern starts with `^Equip: `, so a line that isn't an Equip line fails each pattern
   within its first few characters. Anchoring also leaves lines that only look similar alone.
 - A line that becomes two stats (damage and healing) returns both joined with `\n`.
