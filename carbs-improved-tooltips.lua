@@ -3,11 +3,11 @@
 -- matching the wording of the default UI's item comparison.
 
 -- Spell damage and healing lines can end with " This effect is doubled at Night." Their patterns
--- capture whatever follows the stat sentence, and this turns it into the extra line, or returns
--- nil for any other ending so the line is left as it is.
+-- capture whatever follows the stat sentence, and this returns the text to add to each stat line
+-- (", doubled at Night"), or nil for any other ending so the line is left as it is.
 local function nightSuffix(rest)
     if rest == "" then return "" end
-    if rest:match("^ This effect is doubled at [Nn]ight%.?$") then return "\nDoubled at Night" end
+    if rest:match("^ This effect is doubled at [Nn]ight%.?$") then return ", doubled at Night" end
 end
 
 -- Each rule: an anchored pattern and a function that builds the new text from its captures.
@@ -19,7 +19,7 @@ local rules = {
         pattern = "^Equip: Increases damage and healing done by magical spells and effects by up to (%d+)%.(.*)$",
         format = function(amount, rest)
             local night = nightSuffix(rest)
-            if night then return "+" .. amount .. " Spell Damage\n+" .. amount .. " Spell Healing" .. night end
+            if night then return "+" .. amount .. " Spell Damage" .. night .. "\n+" .. amount .. " Spell Healing" .. night end
         end,
     },
     -- Damage only
@@ -51,7 +51,7 @@ local rules = {
         pattern = "^Equip: Increases healing done by up to (%d+) and damage done by up to (%d+) for all magical spells and effects%.(.*)$",
         format = function(healing, damage, rest)
             local night = nightSuffix(rest)
-            if night then return "+" .. damage .. " Spell Damage\n+" .. healing .. " Spell Healing" .. night end
+            if night then return "+" .. damage .. " Spell Damage" .. night .. "\n+" .. healing .. " Spell Healing" .. night end
         end,
     },
     -- Healing only

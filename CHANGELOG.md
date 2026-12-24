@@ -1,9 +1,9 @@
 # Carbs Improved Tooltips
 
-## v1.1.0
+## v1.0.6
 
-- Spell damage and healing lines ending in "This effect is doubled at Night." keep that
-  as a "Doubled at Night" line.
+- Spell damage and healing lines ending in "This effect is doubled at Night." show
+  ", doubled at Night" after each stat.
 - Shows "Equip: Increases your chance to Parry an attack by X%." as "+X% Parry".
 - Shows "Equip: Reduces chance to be Dodged or Parried by X%." as "+X% Expertise".
 - Shows "Equip: Increases your attack speed and casting speed by X%." as "+X% Haste".

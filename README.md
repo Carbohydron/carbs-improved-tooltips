@@ -10,7 +10,7 @@ item stats appear, including the item a recipe makes.
 ## What changes
 
 "Spell Damage" and "Spell Healing" match the wording of the default item comparison tooltip.
-Spell damage and healing bonuses that are doubled at night get an extra "Doubled at Night" line.
+Spell damage and healing bonuses that are doubled at night show ", doubled at Night" after each stat.
 
 | Original tooltip line | Shown as |
 | --- | --- |
@@ -20,7 +20,7 @@ Spell damage and healing bonuses that are doubled at night get an extra "Doubled
 | Equip: Increases damage done to Undead by magical spells and effects by up to 48. | +48 Spell Damage against Undead |
 | Equip: Increases healing done by up to 44 and damage done by up to 15 for all magical spells and effects. | +15 Spell Damage<br>+44 Spell Healing |
 | Equip: Increases healing done by spells and effects by up to 22. | +22 Spell Healing |
-| Equip: Increases healing done by up to 22 and damage done by up to 7 for all magical spells and effects. This effect is doubled at Night. | +7 Spell Damage<br>+22 Spell Healing<br>Doubled at Night |
+| Equip: Increases healing done by up to 22 and damage done by up to 7 for all magical spells and effects. This effect is doubled at Night. | +7 Spell Damage, doubled at Night<br>+22 Spell Healing, doubled at Night |
 | Equip: +28 Attack Power. | +28 Attack Power |
 | Equip: +6 Attack Power against Beasts. | +6 Attack Power against Beasts |
 | Equip: +12 Ranged Attack Power. | +12 Ranged Attack Power |
