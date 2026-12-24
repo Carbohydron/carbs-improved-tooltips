@@ -10,6 +10,7 @@
 - Shows "Equip: Increases your chance to Block attacks with a shield by X%." as
   "+X% Block chance".
 - Shows "Equip: Increases the Block Value of your shield by X." as "+X Block Value".
+- Shows "Equip: Your spells pierce X Magical Resistance." as "+X Magical Penetration".
 
 ## v1.0.5
 

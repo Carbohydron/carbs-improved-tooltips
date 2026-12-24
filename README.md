@@ -32,6 +32,7 @@ Spell damage and healing bonuses that are doubled at night show ", doubled at Ni
 | Equip: Increases your attack speed and casting speed by 2.0%. | +2.0% Haste |
 | Equip: Increases your chance to Block attacks with a shield by 1.0%. | +1.0% Block chance |
 | Equip: Increases the Block Value of your shield by 23. | +23 Block Value |
+| Equip: Your spells pierce 3 Magical Resistance. | +3 Magical Penetration |
 | Equip: Increased Defense +7. | +7 Defense skill |
 | Equip: Increased Two-Handed Axes +2. | +2 Two-Handed Axes skill |
 | Equip: Restores 2 mana per 5 sec. | +2 Mana per 5 sec. |

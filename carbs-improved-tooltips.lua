@@ -107,6 +107,10 @@ local rules = {
         pattern = "^Equip: Increases the [Bb]lock [Vv]alue of your shield by (%d+)%.?$",
         format = function(amount) return "+" .. amount .. " Block Value" end,
     },
+    {
+        pattern = "^Equip: Your spells pierce (%d+) [Mm]agical [Rr]esistance%.?$",
+        format = function(amount) return "+" .. amount .. " Magical Penetration" end,
+    },
     -- Defense or weapon skill, e.g. "Defense", "Two-Handed Axes" or "Daggers"
     {
         pattern = "^Equip: Increased ([%a%- ]+) %+(%d+)%.?$",
