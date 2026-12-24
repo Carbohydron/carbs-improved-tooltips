@@ -2,39 +2,68 @@
 -- Damage and healing bonuses are shown separately, as "Spell Damage" and "Spell Healing",
 -- matching the wording of the default UI's item comparison.
 
+-- Spell damage and healing lines can end with a condition: ". This effect is doubled at Night."
+-- or " while in Snowy areas." (any area type). Their patterns capture everything after the amount
+-- or "effects", and this returns the text to add to each stat line (", doubled at Night",
+-- " while in Snowy areas"), or nil for any other ending so the line is left as it is.
+local function conditionSuffix(rest)
+    if rest == "." then return "" end
+    local area = rest:match("^( while in [%a%- ]+ areas?)%.?$")
+    if area then return area end
+    if rest:match("^%. This effect is doubled at [Nn]ight%.?$") then return ", doubled at Night" end
+end
+
 -- Each rule: an anchored pattern and a function that builds the new text from its captures.
 -- Rules are tried in order; the first match wins. Anchoring on "^Equip: " makes most tooltip
 -- lines fail each pattern within the first few characters.
 local rules = {
     -- Damage and healing
     {
-        pattern = "^Equip: Increases damage and healing done by magical spells and effects by up to (%d+)%.$",
-        format = function(amount) return "+" .. amount .. " Spell Damage\n+" .. amount .. " Spell Healing" end,
+        pattern = "^Equip: Increases damage and healing done by magical spells and effects by up to (%d+)(.*)$",
+        format = function(amount, rest)
+            local suffix = conditionSuffix(rest)
+            if suffix then return "+" .. amount .. " Spell Damage" .. suffix .. "\n+" .. amount .. " Spell Healing" .. suffix end
+        end,
     },
     -- Damage only
     {
-        pattern = "^Equip: Increases damage done by magical spells and effects by up to (%d+)%.$",
-        format = function(amount) return "+" .. amount .. " Spell Damage" end,
+        pattern = "^Equip: Increases damage done by magical spells and effects by up to (%d+)(.*)$",
+        format = function(amount, rest)
+            local suffix = conditionSuffix(rest)
+            if suffix then return "+" .. amount .. " Spell Damage" .. suffix end
+        end,
     },
     -- Damage against a creature type
     {
-        pattern = "^Equip: Increases damage done to (%a+) by magical spells and effects by up to (%d+)%.$",
-        format = function(specific, amount) return "+" .. amount .. " Spell Damage against " .. specific end,
+        pattern = "^Equip: Increases damage done to (%a+) by magical spells and effects by up to (%d+)(.*)$",
+        format = function(specific, amount, rest)
+            local suffix = conditionSuffix(rest)
+            if suffix then return "+" .. amount .. " Spell Damage against " .. specific .. suffix end
+        end,
     },
     -- Damage for one school
     {
-        pattern = "^Equip: Increases damage done by (%a+) spells and effects by up to (%d+)%.$",
-        format = function(specific, amount) return "+" .. amount .. " " .. specific .. " Spell Damage" end,
+        pattern = "^Equip: Increases damage done by (%a+) spells and effects by up to (%d+)(.*)$",
+        format = function(specific, amount, rest)
+            local suffix = conditionSuffix(rest)
+            if suffix then return "+" .. amount .. " " .. specific .. " Spell Damage" .. suffix end
+        end,
     },
     -- Healing with a smaller damage bonus
     {
-        pattern = "^Equip: Increases healing done by up to (%d+) and damage done by up to (%d+) for all magical spells and effects%.$",
-        format = function(healing, damage) return "+" .. damage .. " Spell Damage\n+" .. healing .. " Spell Healing" end,
+        pattern = "^Equip: Increases healing done by up to (%d+) and damage done by up to (%d+) for all magical spells and effects(.*)$",
+        format = function(healing, damage, rest)
+            local suffix = conditionSuffix(rest)
+            if suffix then return "+" .. damage .. " Spell Damage" .. suffix .. "\n+" .. healing .. " Spell Healing" .. suffix end
+        end,
     },
     -- Healing only
     {
-        pattern = "^Equip: Increases healing done by spells and effects by up to (%d+)%.$",
-        format = function(amount) return "+" .. amount .. " Spell Healing" end,
+        pattern = "^Equip: Increases healing done by spells and effects by up to (%d+)(.*)$",
+        format = function(amount, rest)
+            local suffix = conditionSuffix(rest)
+            if suffix then return "+" .. amount .. " Spell Healing" .. suffix end
+        end,
     },
     {
         pattern = "^Equip: %+(%d+) Attack Power%.?$",
@@ -61,6 +90,43 @@ local rules = {
         pattern = "^Equip: Increases your chance to [Dd]odge an attack by ([%d%.]+)%%%.?$",
         format = function(amount) return "+" .. amount .. "% Dodge" end,
     },
+    {
+        pattern = "^Equip: Increases your chance to [Pp]arry an attack by ([%d%.]+)%%%.?$",
+        format = function(amount) return "+" .. amount .. "% Parry" end,
+    },
+    {
+        pattern = "^Equip: Reduces chance to be [Dd]odged or [Pp]arried by ([%d%.]+)%%%.?$",
+        format = function(amount) return "+" .. amount .. "% Expertise" end,
+    },
+    {
+        pattern = "^Equip: Increases your attack speed and casting speed by ([%d%.]+)%%%.?$",
+        format = function(amount) return "+" .. amount .. "% Haste" end,
+    },
+    {
+        pattern = "^Equip: Increases your chance to [Bb]lock attacks with a shield by ([%d%.]+)%%%.?$",
+        format = function(amount) return "+" .. amount .. "% Block chance" end,
+    },
+    {
+        pattern = "^Equip: Increases the [Bb]lock [Vv]alue of your shield by (%d+)%.?$",
+        format = function(amount) return "+" .. amount .. " Block Value" end,
+    },
+    {
+        pattern = "^Equip: Your spells pierce (%d+) [Mm]agical [Rr]esistance%.?$",
+        format = function(amount) return "+" .. amount .. " Magical Penetration" end,
+    },
+    -- Movement speed, with or without where it applies, e.g. "in Snowy areas"
+    {
+        pattern = "^Equip: Movement speed increased by ([%d%.]+)%%(.-)%.?$",
+        format = function(amount, where) return "+" .. amount .. "% Movement speed" .. where end,
+    },
+    {
+        pattern = "^Equip: Decreases all threat generated by ([%d%.]+)%%%.?$",
+        format = function(amount) return "-" .. amount .. "% Threat" end,
+    },
+    {
+        pattern = "^Equip: Increases all threat generated by ([%d%.]+)%%%.?$",
+        format = function(amount) return "+" .. amount .. "% Threat" end,
+    },
     -- Defense or weapon skill, e.g. "Defense", "Two-Handed Axes" or "Daggers"
     {
         pattern = "^Equip: Increased ([%a%- ]+) %+(%d+)%.?$",
@@ -79,11 +145,12 @@ local rules = {
 -- Returns the new text, or nil when no rule matches
 local function getReplacementText(text)
     for _, rule in ipairs(rules) do
-        -- Patterns have at most two captures; one-capture rules just ignore the second
-        local capture1, capture2 = text:match(rule.pattern)
+        -- Patterns have at most three captures; rules with fewer just ignore the rest.
+        -- A format may return nil to leave the line alone (e.g. an unknown ending).
+        local capture1, capture2, capture3 = text:match(rule.pattern)
 
         if capture1 then
-            return rule.format(capture1, capture2)
+            return rule.format(capture1, capture2, capture3)
         end
     end
 end
