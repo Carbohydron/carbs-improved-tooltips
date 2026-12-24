@@ -1,5 +1,16 @@
 # Carbs Improved Tooltips
 
+## v1.1.0
+
+- Spell damage and healing lines ending in "This effect is doubled at Night." keep that
+  as a "Doubled at Night" line.
+- Shows "Equip: Increases your chance to Parry an attack by X%." as "+X% Parry".
+- Shows "Equip: Reduces chance to be Dodged or Parried by X%." as "+X% Expertise".
+- Shows "Equip: Increases your attack speed and casting speed by X%." as "+X% Haste".
+- Shows "Equip: Increases your chance to Block attacks with a shield by X%." as
+  "+X% Block chance".
+- Shows "Equip: Increases the Block Value of your shield by X." as "+X Block Value".
+
 ## v1.0.5
 
 - Fixes a Lua error ("attempt to index local 'color' (a secret table value ...)") from

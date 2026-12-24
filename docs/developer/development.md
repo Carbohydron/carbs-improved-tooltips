@@ -19,8 +19,11 @@ drawn. `Spell` covers profession recipes, which list the item they make.
   function that receives the pattern's captures and returns the new text.
 - Rules are tried in order and the first match wins. Each line runs one `text:match` per rule,
   and its captures go straight into `format`, so nothing is matched twice.
-- `getReplacementText` passes two captures to `format`, so a pattern may have at most two.
-  Raise that if a future rule needs more.
+- `getReplacementText` passes three captures to `format`, so a pattern may have at most three.
+  Raise that if a future rule needs more. A `format` may return `nil` to leave the line alone.
+- Spell damage and healing patterns end in `%.(.*)$` to capture what follows the sentence.
+  `nightSuffix` turns " This effect is doubled at Night." into a "Doubled at Night" line, and
+  returns `nil` for any other ending so that line is left unchanged.
 - Every pattern starts with `^Equip: `, so a line that isn't an Equip line fails each pattern
   within its first few characters. Anchoring also leaves lines that only look similar alone.
 - A line that becomes two stats (damage and healing) returns both joined with `\n`.
